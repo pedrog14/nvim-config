@@ -15,23 +15,23 @@ return {
         Snacks.bufdelete(n)
       end,
       buffer_close_icon = "",
-      modified_icon = " ",
-      close_icon = " ",
+      modified_icon = "",
+      close_icon = "",
       always_show_bufferline = false,
       diagnostics = "nvim_lsp",
       diagnostics_indicator = function(_, _, errors)
         local indicator = ""
         local signs = require("utils.icons").diagnostic.signs
 
-        local icons = {
-          error = signs[1],
-          warning = signs[2],
-          info = signs[3],
-          hint = signs[4],
+        local dict = {
+          error = vim.diagnostic.severity.ERROR,
+          warning = vim.diagnostic.severity.WARN,
+          info = vim.diagnostic.severity.INFO,
+          hint = vim.diagnostic.severity.HINT,
         }
 
         for type, number in pairs(errors) do
-          local icon = icons[type]
+          local icon = signs[dict[type]]
 
           indicator = ("%s%s%s "):format(indicator, icon, number)
         end
@@ -39,12 +39,6 @@ return {
         return vim.trim(indicator)
       end,
       offsets = {
-        {
-          filetype = "neo-tree",
-          text = "Neo-Tree",
-          highlight = "Title",
-          text_align = "left",
-        },
         { filetype = "snacks_layout_box" },
       },
     },

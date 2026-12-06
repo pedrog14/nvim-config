@@ -9,6 +9,8 @@ return {
       hl.CursorLineNr = { fg = colors.yellow, bg = colors.none, bold = true }
       hl.SignColumn = { fg = colors.bg4, bg = colors.none }
       hl.FoldColumn = { fg = colors.bg4, bg = colors.none }
+
+      hl.WinBar = { fg = colors.gray, bg = colors.none }
     end,
   },
 }

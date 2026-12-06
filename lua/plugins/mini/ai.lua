@@ -1,6 +1,6 @@
 return {
   "nvim-mini/mini.ai",
-  event = "VeryLazy",
+  lazy = false,
   opts = function()
     local ai = require("mini.ai")
 

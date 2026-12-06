@@ -11,6 +11,7 @@ M.setup = function(autocmds)
     local event = type(opts.event) == "table" and vim.deepcopy(opts.event --[[@as table]]) or opts.event
 
     opts.event = nil
+
     vim.api.nvim_create_autocmd(event, opts)
   end
 end

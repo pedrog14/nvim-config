@@ -14,7 +14,7 @@ local mason_lspconfig = require("mason-lspconfig")
 local augroup = nil ---@type integer?
 
 ---@param field string
----@param data utils.lspconfig.check_enabled.Data
+---@param data  utils.lspconfig.check_enabled.Data
 ---@return any
 local check_enabled = function(field, data)
   ---@type utils.lspconfig.EnabledOpts
@@ -153,12 +153,12 @@ M.setup = function(opts)
   opts = opts or {}
   M.config.opts = vim.tbl_deep_extend("force", M.config.default, opts)
 
-  local diagnostic = M.config.opts.diagnostic
+  local diagnostic = opts.diagnostic
   if diagnostic then
     vim.diagnostic.config(diagnostic)
   end
 
-  local servers = M.config.opts.servers
+  local servers = opts.servers
   if servers then
     for lang, content in pairs(servers) do
       vim.lsp.config(lang, content)

@@ -1,6 +1,6 @@
 return {
   "nvim-mini/mini.pairs",
-  event = "VeryLazy",
+  lazy = false,
   main = "utils.plugins.mini.pairs",
   opts = {
     modes = { insert = true, command = true, terminal = false },

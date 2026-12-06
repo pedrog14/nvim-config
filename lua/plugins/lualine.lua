@@ -21,9 +21,9 @@ return {
     }
 
     local signs = require("utils.icons").diagnostic.signs
-    local breadcrumbs = require("utils.lsp.breadcrumbs")
-
-    breadcrumbs.setup()
+    -- local breadcrumbs = require("utils.lsp.breadcrumbs")
+    --
+    -- breadcrumbs.setup()
 
     return {
       options = {
@@ -45,7 +45,7 @@ return {
             },
           },
         },
-        lualine_c = { "filename", breadcrumbs.get },
+        -- lualine_c = { "filename", breadcrumbs.get },
         lualine_x = {
           "encoding",
           "fileformat",

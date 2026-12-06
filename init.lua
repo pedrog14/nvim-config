@@ -46,7 +46,6 @@ require("core.options").setup({
     virtualedit = "block",
     wildmode = "full,longest:full,noselect",
     wildoptions = "fuzzy,pum,tagfile",
-    wrap = false,
   },
 })
 
@@ -250,3 +249,5 @@ require("core.autocmds").setup({
     end,
   },
 })
+
+require("utils.lsp.breadcrumbs").setup()

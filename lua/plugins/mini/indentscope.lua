@@ -1,6 +1,6 @@
 return {
   "nvim-mini/mini.indentscope",
-  event = "VeryLazy",
+  lazy = false,
   main = "utils.plugins.mini.indentscope",
   opts = {
     options = { try_as_border = true },

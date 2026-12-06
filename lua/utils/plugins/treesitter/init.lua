@@ -94,11 +94,11 @@ M.setup = function(opts)
   opts = opts or {}
   M.config.opts = vim.tbl_deep_extend("force", M.config.default, opts)
 
-  treesitter.setup(M.config.opts)
+  treesitter.setup(opts)
   utils.get_installed(nil, { update = true })
 
   ---@type string[]?
-  local ensure_installed = M.config.opts.ensure_installed
+  local ensure_installed = opts.ensure_installed
   if ensure_installed then
     local install = vim.tbl_filter(function(lang) ---@param lang string
       return not utils.get_installed(lang)
@@ -117,6 +117,7 @@ M.setup = function(opts)
 
   local cmd_args = vim.api.nvim_get_commands({})
   local tsinstall_args = vim.tbl_get(cmd_args, "TSInstall")
+  local tsinstallgrammar_args = vim.tbl_get(cmd_args, "TSInstallFromGrammar")
   local tsuninstall_args = vim.tbl_get(cmd_args, "TSUninstall")
 
   vim.api.nvim_del_user_command("TSInstall")
@@ -125,13 +126,11 @@ M.setup = function(opts)
   vim.api.nvim_create_user_command("TSInstall", function(args)
     treesitter.install(args.fargs, { force = args.bang, summary = true }):await(function()
       utils.get_installed(nil, { update = true })
-
       local bufs = vim.api.nvim_list_bufs()
-
       for _, lang in ipairs(args.fargs) do
         local filetypes = vim.treesitter.language.get_filetypes(lang)
-        for _, ft in ipairs(filetypes) do
-          for _, bufnr in ipairs(bufs) do
+        for _, bufnr in ipairs(bufs) do
+          for _, ft in ipairs(filetypes) do
             if vim.bo[bufnr].ft == ft then
               vim.api.nvim_exec_autocmds("FileType", { group = setup_augroup, buf = bufnr })
             end
@@ -145,6 +144,35 @@ M.setup = function(opts)
     complete = tsinstall_args.complete,
     desc = tsinstall_args.definition,
     nargs = tsinstall_args.nargs,
+  })
+
+  vim.api.nvim_create_user_command("TSInstallFromGrammar", function(args)
+    treesitter
+      .install(args.fargs, {
+        force = args.bang,
+        generate = true,
+        summary = true,
+      })
+      :await(function()
+        utils.get_installed(nil, { update = true })
+        local bufs = vim.api.nvim_list_bufs()
+        for _, lang in ipairs(args.fargs) do
+          local filetypes = vim.treesitter.language.get_filetypes(lang)
+          for _, bufnr in ipairs(bufs) do
+            for _, ft in ipairs(filetypes) do
+              if vim.bo[bufnr].ft == ft then
+                vim.api.nvim_exec_autocmds("FileType", { group = setup_augroup, buf = bufnr })
+              end
+            end
+          end
+        end
+      end)
+  end, {
+    bang = tsinstallgrammar_args.bang,
+    bar = tsinstallgrammar_args.bar,
+    complete = tsinstallgrammar_args.complete,
+    desc = tsinstallgrammar_args.definition,
+    nargs = tsinstallgrammar_args.nargs,
   })
 
   vim.api.nvim_create_user_command("TSUninstall", function(args)

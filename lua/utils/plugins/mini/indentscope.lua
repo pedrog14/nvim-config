@@ -33,9 +33,9 @@ local filter_autocmd = function(filter)
     end,
   })
 
-  vim.tbl_map(function(bufnr)
+  for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
     vim.b[bufnr].miniindentscope_disable = filetype[vim.bo[bufnr].filetype] or buftype[vim.bo[bufnr].buftype]
-  end, vim.api.nvim_list_bufs())
+  end
 end
 
 M.setup = function(opts)

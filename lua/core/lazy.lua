@@ -7,8 +7,6 @@ M.setup = function(opts)
     virtual_text = vim.tbl_get(opts, "ui", "icons", "virtual_text"),
   })
 
-  opts.ui.icons.virtual_text = nil
-
   -- Bootstrapping lazy.nvim
   local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
   if not vim.uv.fs_stat(lazypath) then

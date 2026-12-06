@@ -1,14 +1,14 @@
 return {
   "nvim-mini/mini.statuscolumn",
-  event = "VeryLazy",
+  lazy = false,
   opts = function()
     local statuscolumn = require("mini.statuscolumn")
     return {
       content = statuscolumn.gen_content.main({
-        { format = "s=lf", sep = "" },
-        { ltype = "virt", lnum = "•" },
-        { ltype = "wrap", lnum = "↳" },
-        { ltype = "text", sign = "%s", lnum = "%l", fold = " %C " },
+        { format = "s=lf", sep = " " },
+        { ltype = "text", fold = " %C" },
+        { ltype = "virt", format = "=l", lnum = "•" },
+        { ltype = "wrap", format = "=l", lnum = "↳" },
       }),
       dim_inactive = false,
     }
