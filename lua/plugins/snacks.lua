@@ -1,5 +1,5 @@
 return {
-  "pedrog14/snacks.nvim",
+  "folke/snacks.nvim",
   lazy = false,
   priority = 1000,
   keys = {

@@ -5,11 +5,21 @@ return {
     local lualine_require = require("lualine_require")
     lualine_require.require = require
 
+    Snacks.picker.get({ source = "explorer" })
+
     local snacks_picker = {
       sections = {
         lualine_a = {
           function()
             return "Snacks.picker"
+          end,
+        },
+        lualine_c = {
+          function()
+            local snacks_picker = require("snacks").picker
+            local explorer = snacks_picker.get({ source = "explorer" })[1]
+
+            return explorer.finder.filter.cwd or ""
           end,
         },
       },
@@ -21,9 +31,8 @@ return {
     }
 
     local signs = require("utils.icons").diagnostic.signs
-    -- local breadcrumbs = require("utils.lsp.breadcrumbs")
-    --
-    -- breadcrumbs.setup()
+
+    local breadcrumbs = require("utils.lsp.breadcrumbs").get
 
     return {
       options = {
@@ -45,7 +54,10 @@ return {
             },
           },
         },
-        -- lualine_c = { "filename", breadcrumbs.get },
+        lualine_c = {
+          "filename",
+          { breadcrumbs },
+        },
         lualine_x = {
           "encoding",
           "fileformat",

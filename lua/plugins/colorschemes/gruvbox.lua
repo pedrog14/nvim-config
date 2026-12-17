@@ -11,6 +11,7 @@ return {
       hl.FoldColumn = { fg = colors.bg4, bg = colors.none }
 
       hl.WinBar = { fg = colors.gray, bg = colors.none }
+      hl.WinBarNC = { fg = colors.gray, bg = colors.none }
     end,
   },
 }
