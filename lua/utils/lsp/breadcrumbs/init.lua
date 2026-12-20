@@ -4,6 +4,11 @@
 ---@field start range.Position
 ---@field end   range.Position
 
+---@class breadcrumbs.Cache
+---@field current_win integer?
+---@field breadcrumbs string[]
+---@field request_res any[]
+
 local M = {}
 local augroup = nil ---@type integer?
 local config = require("utils.lsp.breadcrumbs.config")
@@ -169,18 +174,20 @@ end
 local on_win_enter = function(args)
   local buf, win = args.buf, args.win
 
-  if vim.fn.win_gettype(win) == "" and vim.bo[buf].buftype == "" then
-    M.cache.current_win = args.win
+  if vim.bo[buf].buftype == "" or vim.fn.win_gettype(win) == "" then
+    M.cache.current_win = win
   end
+end
 
-  if vim.tbl_isempty(vim.lsp.get_clients({ bufnr = buf, method = "textDocument/documentSymbol" })) then
-    M.cache.breadcrumbs[win] = nil
-  end
+---@param args vim.api.keyset.create_autocmd.callback_args
+local on_win_closed = function(args)
+  M.cache.breadcrumbs[args.win] = nil
 end
 
 ---@param opts utils.lsp.breadcrumbs.Opts?
 M.setup = function(opts)
-  M.cache = { breadcrumbs = {}, request_res = {} } ---@type { current_win: integer, breadcrumbs: string[], request_res: any[] }
+  M.cache = { breadcrumbs = {}, request_res = {} } ---@type breadcrumbs.Cache
+
   config.opts = vim.tbl_deep_extend("force", config.default, opts or {})
   augroup = vim.api.nvim_create_augroup("Breadcrumbs", { clear = true })
 
@@ -190,6 +197,7 @@ M.setup = function(opts)
   vim.api.nvim_create_autocmd("LspDetach", { group = setup_augroup, callback = on_detach })
 
   vim.api.nvim_create_autocmd({ "BufWinEnter", "WinEnter" }, { group = setup_augroup, callback = on_win_enter })
+  vim.api.nvim_create_autocmd("WinClosed", { group = setup_augroup, callback = on_win_closed })
 end
 
 ---@return string
